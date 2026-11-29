@@ -61,6 +61,11 @@ export function Results() {
             <Icon name="camera" size={20} /> Photographier le cartel
           </Link>
         )}
+        {r.status !== 'identified' && (
+          <Link className="btn btn-ghost btn-block" to="/fiche/nouvelle" style={{ marginTop: 12 }}>
+            Remplir manuellement
+          </Link>
+        )}
       </div>
 
       <div className="page stack-24">

@@ -129,10 +129,15 @@ export function LabelReview() {
             <button
               type="button"
               className="btn btn-ghost"
-              disabled={!f.title || !f.artist}
-              onClick={() => openWith({ key: entryKey(f.artist!, f.title!), title: f.title!, artist: f.artist!, date: f.date, records: [] })}
+              onClick={() => {
+                if (f.title && f.artist) openWith({ key: entryKey(f.artist, f.title), title: f.title, artist: f.artist, date: f.date, records: [] });
+                else {
+                  validated();
+                  nav('/fiche/nouvelle');
+                }
+              }}
             >
-              Créer la fiche depuis le cartel seul
+              Créer la fiche
             </button>
           </div>
 

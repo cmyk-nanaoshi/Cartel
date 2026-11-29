@@ -117,6 +117,11 @@ export function Analyzing() {
               <button className="btn btn-ghost" style={{ color: 'var(--wall-ink)', borderColor: 'var(--wall-ink-2)' }} onClick={() => nav('/scanner', { replace: true })}>
                 Reprendre la photo
               </button>
+              {s.mode === 'artwork' && (
+                <button className="btn btn-ghost" style={{ color: 'var(--wall-ink)', borderColor: 'var(--wall-ink-2)' }} onClick={() => nav('/fiche/nouvelle', { replace: true })}>
+                  Remplir manuellement
+                </button>
+              )}
             </div>
           </div>
         )}

@@ -7,6 +7,7 @@ import { Welcome } from './pages/Welcome';
 import { Scan } from './pages/Scan';
 import { Analyzing } from './pages/Analyzing';
 import { Results } from './pages/Results';
+import { ManualEntry } from './pages/ManualEntry';
 import { LabelReview } from './pages/LabelReview';
 import { Artwork } from './pages/Artwork';
 import { Chat } from './pages/Chat';
@@ -46,6 +47,7 @@ export function App() {
                 <Route path="/analyse" element={<Analyzing />} />
                 <Route path="/resultats" element={<Results />} />
                 <Route path="/cartel" element={<LabelReview />} />
+                <Route path="/fiche/nouvelle" element={<ManualEntry />} />
                 <Route path="/oeuvre/:key" element={<Artwork />} />
                 <Route path="/oeuvre/:key/questions" element={<Chat />} />
                 <Route path="/collection" element={<Collection />} />
