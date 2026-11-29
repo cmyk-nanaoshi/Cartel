@@ -16,15 +16,13 @@ export function Welcome({ onDone }: { onDone: () => void }) {
       <div className="welcome-logo">
         <LogoGrand size={40} />
       </div>
-      <h1 className="t-title">Photographiez une œuvre. Artcol vous dit ce que c’est et d’où cela vient.</h1>
+      <div>
+        <h1 className="t-title">Vos œuvres photographiées, à portée de main.</h1>
+        <p className="t-muted" style={{ marginTop: 4 }}>Gardez-les en un clic.</p>
+      </div>
       <div className="photo">
         <img src="/accueil.jpg" alt="Une estampe de Hokusai accrochée au mur d’un musée, avec son cartel" />
       </div>
-      <ul className="checks">
-        <li>Il lit le cartel posé à côté de l’œuvre.</li>
-        <li>Il retrouve l’œuvre et son histoire.</li>
-        <li>Il garde vos œuvres et les lieux où vous les avez vues.</li>
-      </ul>
       <button className="btn btn-block" onClick={start}>
         Commencer
       </button>

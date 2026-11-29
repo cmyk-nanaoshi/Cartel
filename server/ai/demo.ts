@@ -44,6 +44,7 @@ export class DemoProvider implements AIProvider {
 
   async json<T>(req: JsonRequest): Promise<{ data: T; usage: UsageInfo }> {
     if (req.task === 'identify') return { data: structuredClone(DEMO_VISION) as T, usage: zero() };
+    if (req.task === 'corners') return { data: { found: false, topLeft: { x: 0, y: 0 }, topRight: { x: 0, y: 0 }, bottomRight: { x: 0, y: 0 }, bottomLeft: { x: 0, y: 0 } } as T, usage: zero() };
     if (req.task === 'entry') return { data: { objectKind: 'peinture', movement: null, technique: null, artistLine: null, sections: [] } as T, usage: zero() };
     throw new AIError('Lecture automatique du cartel indisponible en mode démonstration.', 503, 'other');
   }

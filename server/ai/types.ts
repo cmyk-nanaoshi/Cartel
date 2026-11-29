@@ -2,7 +2,7 @@ import type { ChatMessage, UsageInfo } from '../../shared/types.js';
 
 export type ContentPart = { type: 'text'; text: string } | { type: 'image'; mediaType: string; base64: string };
 
-export type TaskName = 'identify' | 'label' | 'entry';
+export type TaskName = 'identify' | 'label' | 'entry' | 'corners';
 
 export interface JsonRequest {
   task: TaskName;
@@ -42,5 +42,5 @@ export interface AIProvider {
 }
 
 export function modelFor(p: AIProvider, task: TaskName) {
-  return task === 'identify' ? p.models.vision : task === 'label' ? p.models.label : p.models.text;
+  return task === 'identify' ? p.models.vision : task === 'label' || task === 'corners' ? p.models.label : p.models.text;
 }

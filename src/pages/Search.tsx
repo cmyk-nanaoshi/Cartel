@@ -119,7 +119,6 @@ export function Search() {
             <Link className="btn btn-secondary btn-block" to="/hasard">
               Œuvres au hasard
             </Link>
-            <p className="t-small t-muted" style={{ marginTop: 8 }}>Douze œuvres du domaine public, tirées au hasard.</p>
           </div>
         ) : (
           <div className="stack-16" style={{ marginTop: 24 }}>

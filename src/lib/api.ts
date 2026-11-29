@@ -115,6 +115,12 @@ export const api = {
     return request<LabelResponse>('/api/label', { method: 'POST', body: fd }, 60_000);
   },
 
+  corners(image: Blob) {
+    const fd = new FormData();
+    fd.append('image', image, 'photo.jpg');
+    return request<{ corners: { x: number; y: number }[] | null }>('/api/corners', { method: 'POST', body: fd }, 30_000);
+  },
+
   entry(req: EntryRequest) {
     return request<ArtworkEntry>(
       '/api/entry',

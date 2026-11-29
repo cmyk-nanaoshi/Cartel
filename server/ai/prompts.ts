@@ -19,6 +19,8 @@ Règles :
 - Ne cherche jamais à identifier une personne réelle photographiée (visiteur, passant). Seules les œuvres comptent.
 - Rédige en français.`;
 
+export const CORNERS_SYSTEM = `Tu repères sur la photo l'œuvre principale : un tableau, une estampe, une photographie ou un dessin, plan et rectangulaire. Donne la position de ses quatre coins extérieurs, cadre compris, en fractions de la largeur et de la hauteur de l'image (0 à 1, origine en haut à gauche) : haut gauche, haut droit, bas droit, bas gauche. Le cartel, le mur et les autres œuvres ne comptent pas. Si l'œuvre n'est pas plane et rectangulaire (sculpture, installation, objet) ou si ses coins sortent de l'image, mets "found" à false et des coins à 0.`;
+
 export const LABEL_SYSTEM = `Tu lis le cartel (étiquette descriptive) photographié à côté d'une œuvre dans un musée. Extrais les champs tels qu'ils sont écrits, sans rien compléter ni corriger de mémoire. Si un champ n'apparaît pas, mets null. "rawText" contient la transcription intégrale, ligne par ligne. Conserve la langue d'origine du cartel.`;
 
 export function sourcesBlock(records: SourceRecord[]): { text: string; ids: Map<string, string> } {

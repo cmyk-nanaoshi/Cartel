@@ -5,6 +5,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { ArtworkEntry, Claim, EntryRequest, LabelFields } from '../../shared/types';
 import { OBJECT_KIND_LABEL } from '../../shared/types';
 import { db, uid, type SavedArtwork } from '../lib/db';
+import { autoStraighten } from '../lib/redress';
+import { PhotoViewer } from '../components/PhotoViewer';
 import { api, museumImg } from '../lib/api';
 import { frTypo } from '../../shared/typo';
 import { session } from '../lib/session';
@@ -53,6 +55,7 @@ export function Artwork() {
   const [error, setError] = useState<string | null>(null);
   // La photo du visiteur passe en premier : il est devant l'œuvre, c'est son image de référence.
   const [view, setView] = useState<'photo' | 'repro'>('photo');
+  const [viewer, setViewer] = useState(false);
   const [reproBroken, setReproBroken] = useState(false);
   const [brokenComparables, setBrokenComparables] = useState<Set<string>>(() => new Set());
   const [editing, setEditing] = useState(false);
@@ -121,6 +124,7 @@ export function Artwork() {
     };
     await db.artworks.put(item);
     toast('Ajoutée à votre collection');
+    void autoStraighten(item.id);
   }
 
   async function remove() {
@@ -182,8 +186,8 @@ export function Artwork() {
 
   const kindLabel = (c: { kind: Claim['kind']; unsourced?: boolean }) => (c.unsourced ? 'À vérifier' : KIND_LABEL[c.kind]);
   const sourcesNote = entry.aiWritten
-    ? `Texte rédigé automatiquement à partir ${[hasCartel ? 'du cartel' : '', noticeCount ? `de ${noticeCount === 1 ? 'une notice' : `${noticeCount} notices`} de musée` : ''].filter(Boolean).join(' et ') || 'd’aucune source'}, le ${new Date(entry.generatedAt).toLocaleDateString('fr-FR')}. Les observations, interprétations et hypothèses ne sont vérifiées par aucune source.`
-    : 'Fiche construite à partir des champs du cartel et des notices, sans texte rédigé.';
+    ? 'Texte rédigé automatiquement.'
+    : '';
   async function share() {
     const url = window.location.href;
     try {
@@ -212,15 +216,25 @@ export function Artwork() {
       <div className="page" style={{ paddingTop: 8, paddingBottom: 24 }}>
         <div className="grid">
           <aside className="span-all lg-span-5">
-            <figure className={`photo-frame ${showPhoto ? '' : 'contain'}`}>
+            <figure className={`photo-frame ${showPhoto ? (saved?.photoOriginal ? 'straight' : '') : 'contain'}`}>
               {showPhoto ? (
-                <img src={photoUrl} alt="Votre photo de l’œuvre" />
+                <button type="button" className="photo-open" aria-label="Agrandir la photo" onClick={() => setViewer(true)}>
+                  <img src={photoUrl} alt="Votre photo de l’œuvre" />
+                </button>
               ) : hasRepro ? (
                 <img src={museumImg(entry.imageUrl)} alt={`Reproduction : ${entry.title}`} onError={() => setReproBroken(true)} />
               ) : (
                 <p className="t-small" style={{ color: 'var(--wall-ink-2)' }}>Pas de reproduction disponible.</p>
               )}
             </figure>
+            {viewer && photoUrl && (
+              <PhotoViewer
+                src={photoUrl}
+                caption={saved ? `Votre photo, ${frDay(dayKey(saved.takenAt ?? saved.createdAt))}` : 'Votre photo'}
+                onClose={() => setViewer(false)}
+                onAdjust={saved ? () => { setViewer(false); nav(`/oeuvre/${encodeURIComponent(key)}/ajuster`); } : undefined}
+              />
+            )}
             <div className="photo-caption">
               <span>{showPhoto ? `Votre photo${saved ? `, ${frDay(dayKey(saved.takenAt ?? saved.createdAt))}` : ''}` : hasRepro ? frTypo(entry.imageCredit ?? '') : ''}</span>
               {hasRepro && photoUrl && (
@@ -231,8 +245,7 @@ export function Artwork() {
             </div>
             <div className="stack-12" style={{ marginTop: 16 }}>
               <Cartel entry={{ ...entry, artistBio }} saved={!!saved} />
-              {hasCartel && <p className="state-ok t-small" style={{ marginTop: 12 }}>Confirmé par le cartel lu sur la photo</p>}
-              {entry.verification?.status === 'validee' && <p className="state-ok t-small" style={{ marginTop: 8 }}>Fiche vérifiée par Cartel</p>}
+              {entry.verification?.status === 'validee' && <p className="state-ok t-small" style={{ marginTop: 8 }}>Fiche vérifiée par Artcol</p>}
               <p className="t-small t-muted" style={{ marginTop: 8 }}>{OBJECT_KIND_LABEL[entry.objectKind]}</p>
               {saved && (
                 <div className="stack-8" style={{ marginTop: 16 }}>
@@ -260,27 +273,6 @@ export function Artwork() {
                 <Notice>{frTypo(w)}</Notice>
               </div>
             ))}
-            {entry.sections.length > 0 && (
-            <div className="legend" aria-label="Légende">
-              <span>
-                <sup className="legend-sup">1</sup> {KIND_HELP.fait.toLowerCase()}
-              </span>
-              {(['observation', 'interpretation', 'hypothese'] as const)
-                .filter((k) => kindsUsed.has(k))
-                .map((k) => (
-                  <span key={k}>
-                    <span className={`kind kind-${k}`}>{KIND_LABEL[k]}</span>
-                    {KIND_HELP[k].toLowerCase()}
-                  </span>
-                ))}
-              {kindsUsed.has('unsourced') && (
-                <span>
-                  <span className="kind kind-unsourced">À vérifier</span>
-                  donné comme un fait, sans source
-                </span>
-              )}
-            </div>
-            )}
 
             {entry.sections.length === 0 && <p className="t-muted" style={{ marginTop: 24 }}>Aucune information vérifiable n’a pu être rassemblée pour cette œuvre.</p>}
 
@@ -356,7 +348,7 @@ export function Artwork() {
               ) : (
                 <p className="t-small t-muted">Le contenu de cette fiche n’est vérifié par aucune source.</p>
               )}
-              <p className="t-small t-muted" style={{ marginTop: 12 }}>{frTypo(sourcesNote)}</p>
+              {sourcesNote && <p className="t-small t-muted" style={{ marginTop: 12 }}>{sourcesNote}</p>}
               {entry.verification && (
                 <button className="btn-discreet" style={{ marginTop: 4 }} onClick={() => setReporting(true)}>
                   Signaler une erreur dans cette fiche

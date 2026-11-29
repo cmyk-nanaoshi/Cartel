@@ -37,7 +37,6 @@ export function Analyzing() {
 
   async function runArtwork() {
     setSteps([
-      { label: 'Photo préparée et compressée sur le téléphone', state: 'done' },
       { label: 'Recherche de l’œuvre', state: 'active' }
     ]);
     try {
@@ -47,7 +46,7 @@ export function Analyzing() {
       const local = await db.analyses.get(hash);
       const response = local?.response ?? (await api.identify(s.analysisPhoto ?? s.photo!));
       if (!local) await db.analyses.put({ id: hash, response, createdAt: Date.now() });
-      set(1, 'done');
+      set(0, 'done');
       session.set({ response });
       nav('/resultats', { replace: true });
     } catch (e: any) {
@@ -58,12 +57,11 @@ export function Analyzing() {
 
   async function runLabel() {
     setSteps([
-      { label: 'Photo du cartel préparée', state: 'done' },
-      { label: 'Lecture du texte du cartel', state: 'active' }
+      { label: 'Lecture du cartel', state: 'active' }
     ]);
     try {
       const r = await api.label(s.labelPhoto!);
-      set(1, 'done');
+      set(0, 'done');
       session.set({ label: r.fields, labelSource: 'ia' });
       nav('/cartel', { replace: true });
       return;
@@ -74,9 +72,7 @@ export function Analyzing() {
       }
       // Repli gratuit : OCR exécuté sur le téléphone.
       setSteps([
-        { label: 'Photo du cartel préparée', state: 'done' },
-        { label: `Lecture automatique indisponible (${e?.message ?? 'erreur'})`, state: 'done' },
-        { label: 'Lecture du texte sur le téléphone (OCR local)', state: 'active' }
+        { label: 'Lecture du cartel', state: 'active' }
       ]);
     }
     try {
@@ -121,6 +117,11 @@ export function Analyzing() {
               <button className="btn btn-ghost" style={{ color: 'var(--wall-ink)', borderColor: 'var(--wall-ink-2)' }} onClick={() => nav('/scanner', { replace: true })}>
                 Reprendre la photo
               </button>
+              {s.mode === 'artwork' && (
+                <button className="btn btn-ghost" style={{ color: 'var(--wall-ink)', borderColor: 'var(--wall-ink-2)' }} onClick={() => nav('/fiche/nouvelle', { replace: true })}>
+                  Remplir manuellement
+                </button>
+              )}
             </div>
           </div>
         )}

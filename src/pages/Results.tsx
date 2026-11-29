@@ -61,6 +61,11 @@ export function Results() {
             <Icon name="camera" size={20} /> Photographier le cartel
           </Link>
         )}
+        {r.status !== 'identified' && (
+          <Link className="btn btn-ghost btn-block" to="/fiche/nouvelle" style={{ marginTop: 12 }}>
+            Remplir manuellement
+          </Link>
+        )}
       </div>
 
       <div className="page stack-24">
@@ -130,9 +135,7 @@ export function Results() {
                   <p className="t-small state-ok">
                     {frTypo(`${r.leads.artistRecords.length} œuvre${r.leads.artistRecords.length > 1 ? 's' : ''} de cet artiste retrouvée${r.leads.artistRecords.length > 1 ? 's' : ''}, mais pas celle-ci`)}
                   </p>
-                ) : (
-                  <p className="t-small t-muted">Aucune autre œuvre de cet artiste n’a été retrouvée. C’est fréquent pour les artistes vus en galerie ou en vente.</p>
-                )}
+                ) : null}
                 <div className="row">
                   <Link className="btn btn-secondary btn-small" to={`/recherche?artist=${encodeURIComponent(r.leads.artist)}`}>
                     Voir les œuvres de cet artiste

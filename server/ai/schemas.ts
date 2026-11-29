@@ -64,6 +64,16 @@ export const identifySchema = obj({
 
 export const labelSchema = obj(labelFields);
 
+// Les quatre coins de l'œuvre principale, pour redresser la photo (coordonnées de 0 à 1).
+const point = obj({ x: { type: 'number' }, y: { type: 'number' } });
+export const cornersSchema = obj({
+  found: { type: 'boolean', description: 'Vrai seulement pour une œuvre plane et rectangulaire (tableau, estampe, photographie, dessin encadré).' },
+  topLeft: point,
+  topRight: point,
+  bottomRight: point,
+  bottomLeft: point
+});
+
 const claim = obj({
   text: str,
   kind: { type: 'string', enum: ['fait', 'observation', 'interpretation', 'hypothese'] },

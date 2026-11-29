@@ -49,7 +49,7 @@ export async function collectionToPdf(items: SavedArtwork[], title = 'Ma collect
   doc.text(title, M, 32);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.text(`${items.length} œuvre${items.length > 1 ? 's' : ''}. Exporté le ${new Date().toLocaleDateString('fr-FR')} depuis Cartel.`, M, 39);
+  doc.text(`${items.length} œuvre${items.length > 1 ? 's' : ''}. Exporté le ${new Date().toLocaleDateString('fr-FR')} depuis Artcol.`, M, 39);
   doc.setLineWidth(0.3);
   doc.line(M, 43, W - M, 43);
 
