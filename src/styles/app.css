@@ -659,3 +659,8 @@ body { background: var(--paper); color: var(--ink); }
 }
 .seal-mark.stamp-in { animation: stamp-in .43s both; }
 @media (prefers-reduced-motion: reduce) { .seal-mark.stamp-in { animation: none; } }
+
+/* Import de plusieurs photos */
+.batch-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 12px; align-items: center; }
+.batch-row img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius-thumb); }
+.batch-row input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
