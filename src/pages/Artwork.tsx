@@ -1,3 +1,4 @@
+import { dayKey, frDay } from '../lib/visits';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -221,7 +222,7 @@ export function Artwork() {
               )}
             </figure>
             <div className="photo-caption">
-              <span>{showPhoto ? `Votre photo${saved ? `, ${new Date(saved.createdAt).toLocaleDateString('fr-FR')}` : ''}` : hasRepro ? frTypo(entry.imageCredit ?? '') : ''}</span>
+              <span>{showPhoto ? `Votre photo${saved ? `, ${frDay(dayKey(saved.takenAt ?? saved.createdAt))}` : ''}` : hasRepro ? frTypo(entry.imageCredit ?? '') : ''}</span>
               {hasRepro && photoUrl && (
                 <button className="linkbtn" onClick={() => setView(view === 'photo' ? 'repro' : 'photo')}>
                   {view === 'photo' ? 'Voir la reproduction du musée' : 'Revenir à ma photo'}

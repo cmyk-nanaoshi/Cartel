@@ -101,9 +101,10 @@ export function Icon({ name, size = 24, label }: { name: keyof typeof paths | st
 // ---------- Sceau Cartel (marque des œuvres de la collection, toujours sur blanc) ----------
 export function SealMark({ size = 14, color = 'var(--carmine)', title }: { size?: number; color?: string; title?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 288 288" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} fill={color}>
-      <path d="M28 0H260A28 28 0 0 1 288 28V92H92V196H288V260A28 28 0 0 1 260 288H28A28 28 0 0 1 0 260V28A28 28 0 0 1 28 0Z" />
-      <path d="M188 116H244V172H188Z" />
+    // Marque ARTCOL : le A blanc sur carmin (même dessin que le favicon).
+    <svg width={size} height={size} viewBox="0 0 32 32" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      <rect width="32" height="32" rx="6" fill={color} />
+      <path fill="#fff" d="M8.07 24v-.25l.63-.23c.33-.13.59-.29.77-.47.18-.2.33-.48.45-.83L15.07 7.45h2.13l5.07 14.88c.13.37.28.65.45.85.17.18.43.34.78.47l.3.1V24h-6.35v-.25l.38-.13c.35-.13.56-.32.62-.55.08-.25.08-.54-.02-.87l-1.18-3.6h-5.55l-1.2 3.53c-.12.37-.16.66-.13.87.05.22.25.39.6.52l.55.23V24H8.07Zm3.8-5.9h5.23l-2.53-7.78-2.7 7.78Z" />
     </svg>
   );
 }
@@ -164,7 +165,7 @@ export function Cartel({ entry, saved }: { entry: Pick<ArtworkEntry, 'artist' | 
   return (
     <div className="cartel" aria-label="Cartel de l’œuvre">
       <div className="artist">{entry.artist}</div>
-      {entry.artistBio && <div className="artist-bio">{frTypo(entry.artistBio)}</div>}
+      {entry.artistBio && entry.artistBio.trim().toLowerCase() !== (entry.artist ?? '').trim().toLowerCase() && <div className="artist-bio">{frTypo(entry.artistBio)}</div>}
       <h1 className="work-title">
         {frTypo(entry.title)}
         {entry.date ? <span style={{ fontStyle: 'normal' }}>, {frTypo(lowerFirst(entry.date))}</span> : null}
