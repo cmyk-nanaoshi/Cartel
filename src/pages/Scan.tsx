@@ -123,7 +123,7 @@ export function Scan() {
         </div>
       </div>
       <p className="scan-hint t-small" style={{ textAlign: 'center' }}>
-        {busy ? 'Préparation de la photo…' : error ?? (mode === 'artwork' ? t('scan.hintArtwork') : t('scan.hintLabel'))}
+        {busy ? 'Préparation de la photo…' : error ?? '\u00a0'}
       </p>
       <div className="scan-mode">
         <div className="segmented" role="group" aria-label="Que photographiez-vous ?">

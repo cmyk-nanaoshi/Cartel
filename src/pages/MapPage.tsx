@@ -28,10 +28,7 @@ export default function MapPage() {
   const nav = useNavigate();
   const mine = useLiveQuery(() => db.artworks.filter((a) => !!a.geo).toArray(), []);
   const [show, setShow] = useState({ musee: true, oeuvre_publique: true, mine: true });
-  const [status, setStatus] = useState<{ kind: 'info' | 'error' | 'warn'; text: string } | null>({
-    kind: 'info',
-    text: 'Vue par défaut : Paris. Utilisez « Me localiser » ou déplacez la carte puis « Chercher ici ».'
-  });
+  const [status, setStatus] = useState<{ kind: 'info' | 'error' | 'warn'; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -66,7 +63,7 @@ export default function MapPage() {
       });
       g.addLayer(mk);
     }
-    if (mine.length && map.current && status?.text.startsWith('Vue par défaut')) {
+    if (mine.length && map.current && !status) {
       map.current.fitBounds(L.latLngBounds(mine.map((a) => [a.geo!.lat, a.geo!.lon] as [number, number])).pad(0.3), { maxZoom: 15 });
       setStatus({ kind: 'info', text: `${mine.length} découverte${mine.length > 1 ? 's' : ''} géolocalisée${mine.length > 1 ? 's' : ''}. « Chercher ici » affiche les musées et œuvres publiques de la zone.` });
     }

@@ -34,9 +34,6 @@ export function Random() {
       <TopBar back="Rechercher" backTo="/recherche" menu={false} />
       <div className="page" style={{ paddingTop: 8 }}>
         <h1 className="t-display">{t('random.title')}</h1>
-        <p className="t-small t-muted" style={{ marginTop: 4 }}>
-          Douze œuvres du domaine public, tirées au hasard.
-        </p>
         <button className="btn btn-secondary" style={{ marginTop: 16, marginBottom: 24 }} onClick={load} disabled={loading}>
           {loading ? <span className="spinner" /> : null} Tirer d’autres œuvres
         </button>

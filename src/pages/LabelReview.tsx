@@ -87,8 +87,8 @@ export function LabelReview() {
           {url && <img src={url} alt="Photo du cartel" style={{ width: '100%', display: 'block', border: '1px solid var(--rule)', borderRadius: 'var(--radius-img)' }} />}
           <p className="t-small t-muted">
             {s.labelSource === 'ocr-local'
-              ? 'Texte lu sur votre téléphone, sans connexion. Les champs sont devinés : corrigez-les avant de continuer.'
-              : 'Texte lu automatiquement. Relisez et corrigez si besoin : rien n’est enregistré sans votre validation.'}
+              ? 'Vérifiez le texte lu.'
+              : 'Vérifiez le texte lu.'}
           </p>
         </div>
         <form className="span-all md-span-5 lg-span-8 stack-16" onSubmit={(e) => (e.preventDefault(), search())}>

@@ -101,10 +101,11 @@ export function Icon({ name, size = 24, label }: { name: keyof typeof paths | st
 // ---------- Sceau Cartel (marque des œuvres de la collection, toujours sur blanc) ----------
 export function SealMark({ size = 14, color = 'var(--carmine)', title }: { size?: number; color?: string; title?: string }) {
   return (
-    // Marque ARTCOL : le A blanc sur carmin (même dessin que le favicon).
-    <svg width={size} height={size} viewBox="0 0 32 32" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <rect width="32" height="32" rx="6" fill={color} />
-      <path fill="#fff" d="M8.07 24v-.25l.63-.23c.33-.13.59-.29.77-.47.18-.2.33-.48.45-.83L15.07 7.45h2.13l5.07 14.88c.13.37.28.65.45.85.17.18.43.34.78.47l.3.1V24h-6.35v-.25l.38-.13c.35-.13.56-.32.62-.55.08-.25.08-.54-.02-.87l-1.18-3.6h-5.55l-1.2 3.53c-.12.37-.16.66-.13.87.05.22.25.39.6.52l.55.23V24H8.07Zm3.8-5.9h5.23l-2.53-7.78-2.7 7.78Z" />
+    // Marque ARTCOL : le A du logo, blanc sur carmin, dans son cadre (vert foncé, blanc en mode sombre).
+    <svg width={Math.round(size * 26 / 32)} height={size} viewBox="0 0 26 32" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      <rect width="26" height="32" style={{ fill: 'var(--logo-frame)' }} />
+      <rect x="2.2" y="2.2" width="21.6" height="27.6" fill={color} />
+      <path transform="translate(-2.9 0.3)" fill="#fff" d="M8.07 24v-.25l.63-.23c.33-.13.59-.29.77-.47.18-.2.33-.48.45-.83L15.07 7.45h2.13l5.07 14.88c.13.37.28.65.45.85.17.18.43.34.78.47l.3.1V24h-6.35v-.25l.38-.13c.35-.13.56-.32.62-.55.08-.25.08-.54-.02-.87l-1.18-3.6h-5.55l-1.2 3.53c-.12.37-.16.66-.13.87.05.22.25.39.6.52l.55.23V24H8.07Zm3.8-5.9h5.23l-2.53-7.78-2.7 7.78Z" />
     </svg>
   );
 }
@@ -184,7 +185,7 @@ export function Cartel({ entry, saved }: { entry: Pick<ArtworkEntry, 'artist' | 
       )}
       {saved && (
         <span className="seal-mark">
-          <SealMark size={16} title="Dans votre collection" />
+          <SealMark size={22} title="Dans votre collection" />
         </span>
       )}
     </div>
@@ -266,7 +267,7 @@ export function WorkTile({
       </div>
       {saved && (
         <span className="seal-mark">
-          <SealMark size={14} title="Dans votre collection" />
+          <SealMark size={18} title="Dans votre collection" />
         </span>
       )}
       <div className="work-label">

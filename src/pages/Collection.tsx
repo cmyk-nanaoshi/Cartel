@@ -112,13 +112,13 @@ export function Collection() {
   const allTags = useMemo(() => [...new Set((items ?? []).flatMap((a) => a.tags))].sort((a, b) => a.localeCompare(b, 'fr')), [items]);
 
   async function exportCsv() {
-    download(new Blob([collectionToCsv(list, cols ?? [])], { type: 'text/csv;charset=utf-8' }), 'cartel-collection.csv');
+    download(new Blob([collectionToCsv(list, cols ?? [])], { type: 'text/csv;charset=utf-8' }), 'artcol-collection.csv');
   }
   async function exportPdf() {
     setBusy(true);
     try {
       const name = col ? cols?.find((c) => c.id === col)?.name : undefined;
-      download(await collectionToPdf(list, name ?? 'Ma collection'), 'cartel-collection.pdf');
+      download(await collectionToPdf(list, name ?? 'Ma collection'), 'artcol-collection.pdf');
     } catch (e: any) {
       toast('Export PDF impossible : ' + (e?.message ?? e));
     } finally {
@@ -171,9 +171,6 @@ export function Collection() {
                 {visits.map((v) => (
                   <VisitCard key={v.id} v={v} urls={urls} />
                 ))}
-                <p className="t-small t-muted" style={{ paddingTop: 16 }}>
-                  Une visite regroupe les œuvres photographiées le même jour au même endroit.
-                </p>
               </section>
             )}
 

@@ -67,7 +67,6 @@ export function ObservationsSection(ctx: ObservationContext) {
       <button className="btn btn-secondary btn-block" onClick={() => setEditing('new')}>
         <Icon name="plus" size={20} /> Ajouter un lieu
       </button>
-      <p className="t-small t-muted">Chaque lieu garde la date et votre photo. Mis bout à bout, les lieux tracent le parcours de l’œuvre.</p>
 
       {editing && <ObservationSheet ctx={ctx} initial={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
     </section>
@@ -199,7 +198,7 @@ function ObservationSheet({ ctx, initial, onClose }: { ctx: ObservationContext; 
         <label className="field">
           <span>{meta.nameLabel}</span>
           <input className="input" value={o.placeName} onChange={(e) => set({ placeName: e.target.value })} placeholder={isPrivate ? 'facultatif' : undefined} />
-          {!initial && ctx.hints?.placeName && o.placeName === ctx.hints.placeName && <span className="t-small t-faint">Proposé d’après le cartel.</span>}
+          {!initial && ctx.hints?.placeName && o.placeName === ctx.hints.placeName && null}
           {nearby.length > 0 && o.kind === 'musee' && (
             <span className="chips" style={{ marginTop: 4 }}>
               {nearby.map((p) => (
@@ -234,7 +233,7 @@ function ObservationSheet({ ctx, initial, onClose }: { ctx: ObservationContext; 
                 <input className="input input-mono" type="date" value={o.saleDate ?? ''} onChange={(e) => set({ saleDate: e.target.value })} />
               </label>
             </div>
-            {!initial && ctx.hints?.lot && o.lot === ctx.hints.lot && <p className="t-small t-faint" style={{ marginTop: 4 }}>Lot lu sur l’étiquette visible sur votre photo.</p>}
+            {!initial && ctx.hints?.lot && o.lot === ctx.hints.lot && null}
             <fieldset className="plain-fieldset stack-8" style={{ marginTop: 16 }}>
               <legend className="label-mono">Moment</legend>
               <div className="chips">

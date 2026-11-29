@@ -145,7 +145,7 @@ export function Profile() {
             <input type="checkbox" checked={geo} onChange={(e) => toggleGeo(e.target.checked)} />
             <span>
               <span style={{ display: 'block', fontWeight: 600 }}>Enregistrer le lieu de mes découvertes</span>
-              <span className="t-small t-muted">Désactivé par défaut. La position reste sur cet appareil, elle n’est jamais envoyée au serveur d’analyse.</span>
+              <span className="t-small t-muted">Votre position reste sur ce téléphone.</span>
             </span>
           </label>
 
