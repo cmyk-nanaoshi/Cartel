@@ -19,8 +19,8 @@ import type {
 } from '../../shared/types.js';
 import type { AIProvider } from '../ai/types.js';
 import { AIError } from '../ai/types.js';
-import { identifySchema, entrySchema, labelSchema, OBJECT_KINDS } from '../ai/schemas.js';
-import { ENTRY_SYSTEM, IDENTIFY_SYSTEM, LABEL_SYSTEM, chatSystem, sourcesBlock } from '../ai/prompts.js';
+import { identifySchema, entrySchema, labelSchema, cornersSchema, OBJECT_KINDS } from '../ai/schemas.js';
+import { CORNERS_SYSTEM, ENTRY_SYSTEM, IDENTIFY_SYSTEM, LABEL_SYSTEM, chatSystem, sourcesBlock } from '../ai/prompts.js';
 import type { Cache } from '../lib/cache.js';
 import { sha256 } from '../lib/cache.js';
 import type { Limiter } from '../lib/limits.js';
@@ -283,6 +283,36 @@ export class Services {
     });
     this.spend(usage);
     const out: LabelResponse = { fields: data, provider: this.ai.name, demo: this.ai.demo, usage, warnings: [] };
+    await this.cache.set(key, out);
+    return out;
+  }
+
+  /** Coins de l'œuvre sur la photo, pour la redresser de face. null si l'œuvre n'est pas plane et rectangulaire. */
+  async corners(buf: Buffer, mime: string): Promise<{ corners: { x: number; y: number }[] | null }> {
+    const { jpeg, hash } = await this.prepareImage(buf, mime);
+    const key = `corners:v1:${this.ai.name}:${hash}`;
+    const hit = await this.cache.get<{ corners: { x: number; y: number }[] | null }>(key);
+    if (hit) return hit;
+    this.ensureBudget();
+    type P = { x: number; y: number };
+    const { data, usage } = await this.ai.json<{ found: boolean; topLeft: P; topRight: P; bottomRight: P; bottomLeft: P }>({
+      task: 'corners',
+      system: CORNERS_SYSTEM,
+      content: [
+        { type: 'image', mediaType: 'image/jpeg', base64: jpeg.toString('base64') },
+        { type: 'text', text: 'Coins de l’œuvre.' }
+      ],
+      schema: cornersSchema,
+      maxTokens: 400,
+      effort: 'low'
+    });
+    this.spend(usage);
+    const pts = [data.topLeft, data.topRight, data.bottomRight, data.bottomLeft];
+    const clamp = (v: number) => Math.min(1, Math.max(0, Number(v) || 0));
+    const ok = data.found && pts.every((p) => p && p.x >= -0.02 && p.x <= 1.02 && p.y >= -0.02 && p.y <= 1.02);
+    // Une zone minuscule n'est pas une œuvre : on renonce plutôt que de mal recadrer.
+    const area = ok ? Math.abs((pts[1].x - pts[0].x) * (pts[3].y - pts[0].y)) : 0;
+    const out = { corners: ok && area > 0.04 ? pts.map((p) => ({ x: clamp(p.x), y: clamp(p.y) })) : null };
     await this.cache.set(key, out);
     return out;
   }

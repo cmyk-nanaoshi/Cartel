@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { ArtworkEntry, LabelFields } from '../../shared/types';
 import { db, type SavedArtwork } from '../lib/db';
+import { autoStraighten } from '../lib/redress';
 import { session, useSession } from '../lib/session';
 import { TopBar } from '../components/Chrome';
 import { useToast } from '../components/ui';
@@ -76,6 +77,7 @@ export function ManualEntry() {
     };
     await db.artworks.put(item);
     toast('Ajoutée à votre collection');
+    void autoStraighten(item.id);
     nav(`/oeuvre/${encodeURIComponent(key)}`, { replace: true, state: { fromScan: true } });
   }
 

@@ -5,6 +5,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { ArtworkEntry, Claim, EntryRequest, LabelFields } from '../../shared/types';
 import { OBJECT_KIND_LABEL } from '../../shared/types';
 import { db, uid, type SavedArtwork } from '../lib/db';
+import { autoStraighten } from '../lib/redress';
+import { PhotoViewer } from '../components/PhotoViewer';
 import { api, museumImg } from '../lib/api';
 import { frTypo } from '../../shared/typo';
 import { session } from '../lib/session';
@@ -53,6 +55,7 @@ export function Artwork() {
   const [error, setError] = useState<string | null>(null);
   // La photo du visiteur passe en premier : il est devant l'œuvre, c'est son image de référence.
   const [view, setView] = useState<'photo' | 'repro'>('photo');
+  const [viewer, setViewer] = useState(false);
   const [reproBroken, setReproBroken] = useState(false);
   const [brokenComparables, setBrokenComparables] = useState<Set<string>>(() => new Set());
   const [editing, setEditing] = useState(false);
@@ -121,6 +124,7 @@ export function Artwork() {
     };
     await db.artworks.put(item);
     toast('Ajoutée à votre collection');
+    void autoStraighten(item.id);
   }
 
   async function remove() {
@@ -212,15 +216,25 @@ export function Artwork() {
       <div className="page" style={{ paddingTop: 8, paddingBottom: 24 }}>
         <div className="grid">
           <aside className="span-all lg-span-5">
-            <figure className={`photo-frame ${showPhoto ? '' : 'contain'}`}>
+            <figure className={`photo-frame ${showPhoto ? (saved?.photoOriginal ? 'straight' : '') : 'contain'}`}>
               {showPhoto ? (
-                <img src={photoUrl} alt="Votre photo de l’œuvre" />
+                <button type="button" className="photo-open" aria-label="Agrandir la photo" onClick={() => setViewer(true)}>
+                  <img src={photoUrl} alt="Votre photo de l’œuvre" />
+                </button>
               ) : hasRepro ? (
                 <img src={museumImg(entry.imageUrl)} alt={`Reproduction : ${entry.title}`} onError={() => setReproBroken(true)} />
               ) : (
                 <p className="t-small" style={{ color: 'var(--wall-ink-2)' }}>Pas de reproduction disponible.</p>
               )}
             </figure>
+            {viewer && photoUrl && (
+              <PhotoViewer
+                src={photoUrl}
+                caption={saved ? `Votre photo, ${frDay(dayKey(saved.takenAt ?? saved.createdAt))}` : 'Votre photo'}
+                onClose={() => setViewer(false)}
+                onAdjust={saved ? () => { setViewer(false); nav(`/oeuvre/${encodeURIComponent(key)}/ajuster`); } : undefined}
+              />
+            )}
             <div className="photo-caption">
               <span>{showPhoto ? `Votre photo${saved ? `, ${frDay(dayKey(saved.takenAt ?? saved.createdAt))}` : ''}` : hasRepro ? frTypo(entry.imageCredit ?? '') : ''}</span>
               {hasRepro && photoUrl && (

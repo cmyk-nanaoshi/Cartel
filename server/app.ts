@@ -132,6 +132,11 @@ export function createApp(deps: AppDeps = {}) {
     return c.json(await svc.readLabel(buf, mime));
   });
 
+  app.post('/api/corners', limited, async (c) => {
+    const { buf, mime } = await readImage(c);
+    return c.json(await svc.corners(buf, mime));
+  });
+
   app.post('/api/entry', limited, async (c) => {
     const body = (await c.req.json().catch(() => null)) as EntryRequest | null;
     if (!body?.candidate) throw new InputError('Requête invalide.');

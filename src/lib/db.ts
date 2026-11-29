@@ -8,7 +8,9 @@ import type { Observation } from '../../shared/observations';
 export interface SavedArtwork {
   id: string; // clé de la fiche
   entry: ArtworkEntry;
-  photo?: Blob; // photo prise par l'utilisateur (1568 px, ou vignette 640 px pour les anciens enregistrements)
+  photo?: Blob; // photo affichée : redressée si l'œuvre a été détectée, sinon telle que prise
+  photoOriginal?: Blob; // photo telle que prise, gardée pour pouvoir réajuster le redressement
+  corners?: { x: number; y: number }[]; // coins utilisés pour le redressement (fractions de la photo d'origine)
   notes: string;
   tags: string[];
   collectionIds: string[];
