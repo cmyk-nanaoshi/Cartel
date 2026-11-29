@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { ArtworkEntry, Candidate, ServerConfig } from '../../shared/types';
 import { api, museumImg } from '../lib/api';
@@ -163,6 +163,9 @@ export function Cartel({ entry, saved }: { entry: Pick<ArtworkEntry, 'artist' | 
     ['Conservation', entry.institution],
     ['Inventaire', entry.inventory]
   ];
+  // Le tampon s'imprime seulement quand l'œuvre vient d'être ajoutée, pas à l'ouverture d'une fiche déjà gardée.
+  const savedAtMount = useRef(saved);
+  const stampNow = saved && !savedAtMount.current;
   return (
     <div className="cartel" aria-label="Cartel de l’œuvre">
       <div className="artist">{entry.artist}</div>
@@ -184,7 +187,7 @@ export function Cartel({ entry, saved }: { entry: Pick<ArtworkEntry, 'artist' | 
         </dl>
       )}
       {saved && (
-        <span className="seal-mark">
+        <span className={`seal-mark${stampNow ? ' stamp-in' : ''}`}>
           <SealMark size={22} title="Dans votre collection" />
         </span>
       )}
