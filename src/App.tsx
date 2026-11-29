@@ -11,6 +11,7 @@ import { ManualEntry } from './pages/ManualEntry';
 import { LabelReview } from './pages/LabelReview';
 import { Artwork } from './pages/Artwork';
 import { Adjust } from './pages/Adjust';
+import { BatchImport } from './pages/BatchImport';
 import { Chat } from './pages/Chat';
 import { Collection, ExhibitionPage, VisitPage } from './pages/Collection';
 import { Search } from './pages/Search';
@@ -48,6 +49,7 @@ export function App() {
                 <Route path="/analyse" element={<Analyzing />} />
                 <Route path="/resultats" element={<Results />} />
                 <Route path="/cartel" element={<LabelReview />} />
+                <Route path="/import" element={<BatchImport />} />
                 <Route path="/fiche/nouvelle" element={<ManualEntry />} />
                 <Route path="/oeuvre/:key" element={<Artwork />} />
                 <Route path="/oeuvre/:key/ajuster" element={<Adjust />} />

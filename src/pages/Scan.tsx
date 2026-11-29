@@ -6,6 +6,7 @@ import { TopBar } from '../components/Chrome';
 import { museumImg } from '../lib/api';
 import { session } from '../lib/session';
 import { preparePhoto } from '../lib/image';
+import { setBatch } from '../lib/batch';
 import { db, getSetting } from '../lib/db';
 import { t } from '../i18n';
 
@@ -96,8 +97,12 @@ export function Scan() {
   }
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) handle(f);
+    const files = [...(e.target.files ?? [])];
+    if (files.length > 1) {
+      stream?.getTracks().forEach((tr) => tr.stop());
+      setBatch(files);
+      nav('/import');
+    } else if (files[0]) handle(files[0]);
     e.target.value = '';
   };
 
@@ -152,7 +157,7 @@ export function Scan() {
         </button>
       </div>
 
-      <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} data-testid="file-input" />
+      <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={onFile} data-testid="file-input" />
       <input ref={captureRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
     </main>
   );
