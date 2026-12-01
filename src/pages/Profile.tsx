@@ -43,13 +43,6 @@ export function Profile() {
     await setSetting('saveLocation', v);
   }
 
-  async function clearCache() {
-    await db.analyses.clear();
-    await db.entries.clear();
-    setCounts((c) => ({ ...c, analyses: 0, entries: 0 }));
-    toast('Cache des analyses vidé');
-  }
-
   async function backup() {
     download(await exportBackup(), `cartel-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`);
   }
@@ -91,7 +84,6 @@ export function Profile() {
           </div>
           <p className="t-small t-muted">Automatique suit le réglage du téléphone.</p>
           {error && <Notice kind="error" title="Serveur injoignable">{error}</Notice>}
-          {config?.demo && <Notice title="Mode démonstration">Les résultats d’identification sont simulés.</Notice>}
           {(config?.accessCodeRequired || code) && (
             <div className="stack-8">
               <label className="field">
@@ -104,20 +96,6 @@ export function Profile() {
             </div>
           )}
 
-          <h2 className="rubric" style={{ paddingTop: 16 }}>Sources documentaires</h2>
-          <ul className="list-plain">
-            {config?.sources.map((s) => (
-              <li key={s.id}>
-                <div className="row-between">
-                  <span style={{ fontWeight: 600 }}>{s.label}</span>
-                  <span className={`t-small ${s.enabled ? 'state-ok state-inline' : ''}`} style={s.enabled ? undefined : { color: 'var(--ink-3)' }}>
-                    {s.enabled ? 'active' : 'inactive'}
-                  </span>
-                </div>
-                {s.note && <p className="t-small t-muted">{s.note}</p>}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section className="span-all md-span-4 lg-span-5 lg-start-8 stack-16">
@@ -153,10 +131,6 @@ export function Profile() {
           <dl className="kv">
             <dt>Œuvres enregistrées</dt>
             <dd className="num">{counts.artworks}</dd>
-            <dt>Analyses en cache</dt>
-            <dd className="num">{counts.analyses}</dd>
-            <dt>Fiches en cache</dt>
-            <dd className="num">{counts.entries}</dd>
           </dl>
           <p className="t-small t-muted">
             Tout est stocké sur ce téléphone. Pour changer d’appareil, exportez une sauvegarde puis importez-la sur le nouveau.
@@ -168,14 +142,11 @@ export function Profile() {
             <button className="btn btn-secondary btn-small" onClick={() => fileRef.current?.click()}>
               Importer une sauvegarde
             </button>
-            <button className="btn btn-secondary btn-small" onClick={clearCache}>
-              Vider le cache
-            </button>
           </div>
           <input ref={fileRef} type="file" accept="application/json" hidden onChange={restore} />
 
           <p className="t-small t-faint" style={{ paddingTop: 16 }}>
-            Artcol 0.1. Données des notices : Joconde (Licence Ouverte), Wikidata (CC0), Art Institute of Chicago et Met (CC0). Fond de carte © OpenStreetMap.
+            Données des notices : Joconde (Licence Ouverte), Wikidata (CC0), Art Institute of Chicago et Met (CC0). Fond de carte © OpenStreetMap.
           </p>
         </section>
       </div>
