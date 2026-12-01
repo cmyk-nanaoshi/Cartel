@@ -183,7 +183,7 @@ export function Collection() {
                     {e.place && <span className="t-small t-muted">{e.place}</span>}
                     <span className="mono-meta">
                       {plural(e.works.length, 'œuvre')}
-                      {e.visitCount > 1 ? ` · vues lors de ${e.visitCount} visites` : ''}
+                      {e.visitCount > 1 ? `, vues lors de ${e.visitCount} visites` : ''}
                     </span>
                   </Link>
                 ))}
@@ -275,7 +275,7 @@ function VisitCard({ v, urls }: { v: Visit<SavedArtwork>; urls: Map<string, stri
     <Link className="visit-card" to={`/collection/visite/${encodeURIComponent(v.id)}`}>
       <span className="visit-place">{v.place}</span>
       <span className="mono-meta">
-        {frDay(v.day)} · {plural(v.works.length, 'œuvre')}
+        {frDay(v.day)}, {plural(v.works.length, 'œuvre')}
       </span>
       {v.exhibition && <span className="t-small t-muted">Exposition : {v.exhibition}</span>}
       <ThumbRow works={v.works} urls={urls} link={false} />
@@ -332,7 +332,7 @@ function NewExhibitionSheet({ visits, declared, onClose }: { visits: Visit<Saved
                 <span>
                   {v.place}
                   <span className="mono-meta">
-                    {frDay(v.day)} · {plural(v.works.length, 'œuvre')}
+                    {frDay(v.day)}, {plural(v.works.length, 'œuvre')}
                   </span>
                 </span>
               </label>
@@ -440,7 +440,7 @@ export function VisitPage() {
         <header>
           <h1 className="t-title">{v.place}</h1>
           <p className="mono-meta">
-            {frDay(v.day)} · {plural(v.works.length, 'œuvre')}
+            {frDay(v.day)}, {plural(v.works.length, 'œuvre')}
           </p>
         </header>
         <div className="expo-row">
@@ -476,7 +476,7 @@ export function ExhibitionPage() {
           {e?.place && <p className="t-small t-muted">{e.place}</p>}
           <p className="mono-meta">
             {plural(e?.works.length ?? 0, 'œuvre')}
-            {e && e.visitCount > 1 ? ` · vues lors de ${e.visitCount} visites` : ''}
+            {e && e.visitCount > 1 ? `, vues lors de ${e.visitCount} visites` : ''}
           </p>
         </header>
         {e && e.works.length ? <WorksGrid works={e.works} urls={urls} /> : <p className="t-muted">Aucune œuvre pour l’instant. Choisissez cette exposition depuis une visite.</p>}

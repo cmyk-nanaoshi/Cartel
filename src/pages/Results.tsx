@@ -93,7 +93,7 @@ export function Results() {
                   <span className="stack-4">
                     <span className="artist" style={{ display: 'block' }}>{c.artist}</span>
                     <span className="work-title" style={{ display: 'block', fontSize: 17, lineHeight: '24px' }}>{c.title}</span>
-                    <span className="mono t-muted" style={{ display: 'block' }}>{frTypo([sourceNames(c), c.date].filter(Boolean).join(' · ') || '')}</span>
+                    <span className="mono t-muted" style={{ display: 'block' }}>{frTypo([sourceNames(c), c.date].filter(Boolean).join(', ') || '')}</span>
                   </span>
                 </button>
                 {c.labelConfirmed && <p className="t-small state-ok">Confirmé par le cartel lu sur la photo</p>}

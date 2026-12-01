@@ -50,7 +50,7 @@
 
   --sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --mono: var(--sans); /* plus de police mono : dates et numéros en police de texte */
   /* Échelle « Doux » validée le 22.11.2026 (variables Figma « Dimensions »). */
   --radius-btn: 16px;
   --radius-card: 16px;
@@ -664,3 +664,18 @@ body { background: var(--paper); color: var(--ink); }
 .batch-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 12px; align-items: center; }
 .batch-row img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius-thumb); }
 .batch-row input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+
+/* Moins de tics d'interface (décembre 2026) : rubriques en texte normal, encadrés sans filet,
+   sélecteurs en onglets soulignés, barres pleines, dates en police de texte. */
+.rubric, .entry-section h2, .label-mono { font-family: var(--sans); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.mono, .mono-meta, .obs-meta, .verified, .kind, .status-pill { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.notice, .notice.error { border-left: 0; }
+.segmented { display: flex; gap: 24px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0; background: none; }
+.segmented button { flex: 1; border: 0; border-radius: 0; background: none; color: var(--ink-2); min-height: 44px; padding: 0 0 2px; font-weight: 400; font-size: var(--t-s); box-shadow: none; }
+.segmented button[aria-pressed='true'] { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+.stage .segmented, .wall .segmented { border-bottom-color: var(--wall-ink-2); }
+.stage .segmented button, .wall .segmented button { color: var(--wall-ink-2); }
+.stage .segmented button[aria-pressed='true'], .wall .segmented button[aria-pressed='true'] { color: var(--wall-ink); box-shadow: inset 0 -2px 0 var(--wall-ink); }
+.back { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tabbar { background: var(--paper); backdrop-filter: none; }
+.actionbar { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
