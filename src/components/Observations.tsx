@@ -56,7 +56,7 @@ export function ObservationsSection(ctx: ObservationContext) {
               Modifier
             </button>
           </div>
-          <div className="obs-meta">{frTypo([obsDetail(o), registerDate(o.date), kindLabel(o.kind)].filter(Boolean).join(' · '))}</div>
+          <div className="obs-meta">{frTypo([obsDetail(o), registerDate(o.date), kindLabel(o.kind)].filter(Boolean).join(', '))}</div>
           <span className="obs-vis t-small">
             <Icon name={o.visibility === 'prive' ? 'lock' : 'globe'} size={14} />
             {visibilityLabel(o)}
@@ -79,7 +79,7 @@ function obsDetail(o: Observation): string {
     if (o.lot) parts.push(`lot ${o.lot}`);
     if (o.saleMoment) parts.push(o.saleMoment === 'vente' ? 'pendant la vente' : 'exposition avant la vente');
   } else if (o.exhibition) parts.push(o.exhibition);
-  return parts.filter(Boolean).join(' · ');
+  return parts.filter(Boolean).join(', ');
 }
 
 function ObservationSheet({ ctx, initial, onClose }: { ctx: ObservationContext; initial: Observation | null; onClose: () => void }) {

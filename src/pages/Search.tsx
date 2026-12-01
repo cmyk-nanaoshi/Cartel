@@ -36,7 +36,7 @@ export function RecordGrid({ records }: { records: SourceRecord[] }) {
           </div>
           <div className="work-label">
             <span className="work-title">{r.title ?? 'Sans titre'}</span>
-            <span className="mono">{[r.artist ?? 'Artiste inconnu', r.date].filter(Boolean).join(' · ')}</span>
+            <span className="mono">{[r.artist ?? 'Artiste inconnu', r.date].filter(Boolean).join(', ')}</span>
           </div>
         </button>
       ))}
